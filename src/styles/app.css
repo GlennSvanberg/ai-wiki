@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Backgrounds */
+  --color-bg-base: #191919;
+  --color-bg-elevated: #202020;
+  --color-bg-surface: #2f2f2f;
+
+  /* Borders */
+  --color-border: #373737;
+  --color-border-subtle: #2f2f2f;
+
+  /* Text */
+  --color-text-primary: #ebebeb;
+  --color-text-secondary: #9b9b9b;
+  --color-text-muted: #6b6b6b;
+
+  /* Accent */
+  --color-accent: #529cca;
+  --color-accent-hover: #6badde;
+
+  /* Semantic */
+  --color-success: #4dab6d;
+  --color-error: #e56458;
+  --color-info: #3d6a8a;
+
+  /* Graph node types */
+  --color-node-person: #818cf8;
+  --color-node-company: #38bdf8;
+  --color-node-product: #34d399;
+  --color-node-event: #fbbf24;
+  --color-node-place: #f472b6;
+  --color-node-default: #78716c;
+
+  /* Graph chrome */
+  --color-graph-bg: #191919;
+  --color-graph-link: #4a4a4a;
+  --color-graph-link-active: #6b6b6b;
+  --color-graph-selected: #ebebeb;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    monospace;
+}
+
+@layer base {
+  html,
+  body {
+    @apply overflow-x-hidden bg-bg-base text-text-primary font-sans antialiased;
+  }
+
+  .using-mouse * {
+    outline: none !important;
+  }
+}
+
+@layer components {
+  /* Shared input style */
+  .input {
+    @apply w-full rounded-md border border-border bg-bg-base px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-accent focus:outline-none;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply rounded-md bg-text-primary px-4 py-2.5 text-sm font-medium text-bg-base hover:bg-text-secondary disabled:opacity-50 min-h-[44px];
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply rounded-md border border-border px-4 py-2.5 text-sm text-text-secondary hover:bg-bg-surface min-h-[44px];
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply rounded-md px-2 py-1 text-xs text-text-muted hover:bg-bg-surface;
+  }
+
+  /* Card container */
+  .card {
+    @apply rounded-lg border border-border bg-bg-elevated p-5;
+  }
+
+  /* Link style */
+  .link {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-hover hover:decoration-accent-hover;
+  }
+
+  /* Wiki prose — markdown on dark backgrounds */
+  .wiki-prose {
+    @apply text-text-primary;
+  }
+
+  .wiki-prose h1 {
+    @apply mb-4 mt-8 text-2xl font-semibold tracking-tight text-text-primary first:mt-0;
+  }
+
+  .wiki-prose h2 {
+    @apply mb-3 mt-7 text-xl font-semibold tracking-tight text-text-primary first:mt-0;
+  }
+
+  .wiki-prose h3 {
+    @apply mb-2 mt-6 text-lg font-semibold tracking-tight text-text-primary first:mt-0;
+  }
+
+  .wiki-prose p {
+    @apply mb-4 leading-7 text-text-primary last:mb-0;
+  }
+
+  .wiki-prose ul {
+    @apply mb-4 list-disc space-y-1 pl-6 leading-7;
+  }
+
+  .wiki-prose ol {
+    @apply mb-4 list-decimal space-y-1 pl-6 leading-7;
+  }
+
+  .wiki-prose li {
+    @apply text-text-primary;
+  }
+
+  .wiki-prose a {
+    @apply text-accent underline decoration-accent/40 underline-offset-2 hover:text-accent-hover hover:decoration-accent-hover;
+  }
+
+  .wiki-prose blockquote {
+    @apply mb-4 border-l-2 border-border pl-4 text-text-secondary;
+  }
+
+  .wiki-prose code {
+    @apply rounded bg-bg-surface px-1.5 py-0.5 font-mono text-sm text-text-primary;
+  }
+
+  .wiki-prose pre {
+    @apply mb-4 overflow-x-auto rounded-lg bg-bg-surface p-4 text-sm;
+  }
+
+  .wiki-prose pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .wiki-prose hr {
+    @apply my-8 border-border;
+  }
+
+  .wiki-prose strong {
+    @apply font-semibold text-text-primary;
+  }
+
+  .wiki-prose em {
+    @apply italic text-text-secondary;
+  }
+}
