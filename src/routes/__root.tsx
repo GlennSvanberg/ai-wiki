@@ -48,6 +48,13 @@ export const Route = createRootRouteWithContext<{
       { rel: 'manifest', href: '/site.webmanifest', color: '#191919' },
       { rel: 'icon', href: '/favicon.ico' },
     ],
+    scripts: [
+      {
+        defer: true,
+        src: 'https://umami.glennsvanberg.se/script.js',
+        'data-website-id': '0ab70750-8068-45a6-8615-dcb5d143df56',
+      },
+    ],
   }),
   notFoundComponent: () => <div>Route not found</div>,
   component: RootComponent,
